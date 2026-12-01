@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.1
+
+- Watch a running task live from connected apps and integrations: output appears as it is generated, and a finished task still returns its saved details.
+- Zana now hosts its tool server inside the app and connects it to tasks automatically, with a new tool-server tab, on by default, in the API Server view — no separate setup step.
+- Switch a task's agent from a searchable dropdown in the task details; the change applies right away to a running session and from the next turn for Claude Agent and Codex tasks, with no save step.
+- The Marketplace has a clearer layout and real browsing: one status per plugin, a provenance label with the installed version, category and tag filters, sorting, and search that also matches tags and categories.
+- The Marketplace can check for plugin updates on demand, list each available update with its old and new version, and install it in one click.
+- macOS and Linux polish: standard application, Edit and Window menus so copy, paste and the other standard shortcuts work in the composer and every text field, and Zana now finds coding tools installed by Homebrew, npm, bun or the native installers even when it is started from the desktop rather than a terminal.
+- Actions run in the platform's own shell — PowerShell on Windows, your login shell on macOS and Linux — and plugin actions can say which shell their commands are written for.
+- Reasoning sections now read as a timeline of thoughts and tool calls: long sections show the latest part with an expand toggle, scroll within a capped area, and the reasoning pill collapses completely and auto-collapses when the final answer arrives.
+- A question raised by one running task no longer appears in every other running task.
+- Update checks no longer restart the download when clicked again, and downloaded installers are cleaned up after an update, with a Clear button in Settings to free the space.
+- Follow-up messages sent to a Claude Agent task while it is still working now feed straight into the ongoing work instead of waiting in a queue, and an accepted message is no longer dropped when the turn settles.
+- Claude Agent tasks that start background work no longer fail or post host messages as you.
+- Revisiting a running Claude Agent or Codex task no longer duplicates the tool-call section, and completed tool calls stay visible while a turn runs.
+- The new-task form no longer stalls while Claude Agent's model and agent lists load: the last known lists appear immediately and refresh in the background.
+- Fewer freezes and smoother details: tasks no longer freeze the app while reading session files, the assistant's tools work on first start, the file opener accepts any application path, the Done panel remembers its Show older toggle per project, and chat headers show readable model names.
+- Security: updated core components to clear all reported vulnerabilities.
+
 ## 0.5.0
 
 - New Gateway view that automatically sends each new task to the best provider, voice, and helper for the job, with a plain-language explanation of why that choice was made.
