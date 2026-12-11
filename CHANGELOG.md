@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.6.0
+
+- Calendar plugin views got a visual overhaul: one clean month grid with today marked, all-day and multi-day events drawn as colored bars across the week, and timed events as time-stamped chips inside each day. A panel beside the grid lists the selected day and the rest of the month, and clicking an event opens a spotlight with its time, location and notes plus the plugin's own action. Plugins can now color their events and add a description.
+- The Done panel shows how long ago each completed task and shell action finished, with the exact date and time on hover, and the In Progress panel keeps the task you most recently started or prompted at the top. Task lists now order by the most recent activity everywhere: in the app, through the API, and for plugins and the assistant.
+- Model and agent dropdowns are searchable everywhere, including the new-task dialog, assistant settings, provider defaults, and the routing rule builder and fallback pickers.
+- Closing Zana while tasks are still running now asks for confirmation first, naming how many would be interrupted.
+- Assistant settings include a Tools panel listing the native tools available on the selected provider, each with a checkbox. Tools Zana keeps off for the assistant, such as shell, file edits and subagents, are shown grayed out. Installed tool servers also appear there and can be enabled or disabled per provider.
+- Each project now has a compact memory digest: its highest-confidence preferences, rules, decisions and facts, one short line each. Tasks load it once when they first run, and the assistant loads it once at the start of a new conversation.
+- The assistant now has its own hidden workspace and memory, a dedicated general-assistant role that remembers your preferences, automatic notifications when its tasks finish, and the ability to create skills and scheduled triggers from chat. Its own work stays out of your task lists and event log. On Claude Agent and OpenCode it can read, search and use the web but cannot edit or write files or create subagents.
+- Task details let you switch a task's agent from a searchable dropdown. The change applies immediately to a running session and from the next turn otherwise, with no save step.
+- Actions run in the platform's own shell, so the same setup works wherever Zana runs, and plugin actions can say which shell their commands are written for.
+- Zana now finds coding tools installed by Homebrew, npm, bun or the native installers even when it is started from the desktop rather than a terminal.
+- macOS gets the standard application, Edit and Window menus, so copy, paste and the other standard shortcuts work everywhere.
+- Settings has a Changelog section showing the release notes as published, and the installer's finish page has a View changelog box.
+- Zana now hosts its tool server inside the app and connects it to tasks automatically, with a new tab in the API Server view, so there is no separate setup step. Task chat headers also show readable model names instead of raw identifiers.
+- The Marketplace has a clearer layout and real browsing: one status per plugin, a provenance label with the installed version, category and tag filters, sorting, and search that also matches tags and categories. It can also check for plugin updates on demand, list each available update with its old and new version, and install it in one click.
+- Permission approval is now an explicit choice between Ask every time and Auto-approve everything, in Settings and in each project's settings.
+- Memory tools now require an explicit project, so a memory search or save never silently reads or writes global memory. Saving a memory requires a short one-line summary, which is what the digest and search results show.
+- Fixed: permission prompts on OpenCode tasks answer correctly, and the approval setting now actually controls those tasks instead of everything being approved.
+- Fixed: typing no longer stutters or flickers the chat while a task streams, Settings remembers the automatic-update switch and your disabled tool servers, deleting a project cleans up its history and records, trigger history shows normal dates, and creating an automatically routed task asks the routing model only once.
+- Fixed: tasks that launch background subagents stay in progress until all of them finish, show a waiting note, and are stopped when the task is stopped or the app quits. Leftover subagents from a previous run are stopped when the app starts.
+- Fixed: a question from the assistant is no longer lost when its panel is minimized or its detached window closed, and a question raised by one running task no longer appears in every other running task.
+- Fixed: saving a memory with a link that cannot be found no longer leaves a duplicate behind, and a search by a short memory ID stays inside the selected project. Plugin notifications now actually appear, update checks reuse a download that is already running, and old installers are cleaned up.
+- Fixed: reasoning sections read as a timeline of thoughts and tool calls, long sections show the latest part, and the reasoning area auto-collapses when the final answer arrives. The new-task form no longer stalls while model and agent lists load, the file opener accepts any application path, and the assistant's tools work on first start.
+- Live task streaming has been removed from the API server. Task progress is still available in the app and to outside apps by checking a task's details.
+- Security: updated core components to clear all reported vulnerabilities.
+
 ## 0.5.1
 
 - Watch a running task live from connected apps and integrations: output appears as it is generated, and a finished task still returns its saved details.
