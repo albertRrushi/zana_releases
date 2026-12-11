@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.2
+
+- Restarting to install an update now saves your data and closes Zana straight away, instead of taking its time shutting everything down first. The new version could start while the previous one was still finishing its last save, which could leave the app thinking its database was damaged.
+- A leftover journal from an earlier version is now discarded when it cannot belong to the database being opened, instead of being replayed into it and reported as a damaged database.
+- Zana can no longer open to a blank window with nothing to act on. If something goes wrong while it starts, it now explains the reason in a message box and saves the details to a log in its data folder, so the problem can be reported instead of guessed at.
+- The database no longer stops startup on systems where its fastest journaling mode is not available, such as folders redirected to a network location; Zana falls back to the standard mode and keeps working.
+- A startup that stalls now records which step it is stuck on, and window load failures, crashes and unresponsive periods are recorded too.
+- The bundled tool server, the local API server and scheduled triggers can no longer take the whole app down if one of them fails to start.
+
 ## 0.6.1
 
 - Zana no longer loads its whole database into memory. Changes now write only what changed, startup reads a fraction of the file, and task lists and the memory graph open much faster. The app used to get slower the more history you built up; that cost no longer grows with the database. Existing databases open unchanged, with a backup copy kept beside the database before the switch.
