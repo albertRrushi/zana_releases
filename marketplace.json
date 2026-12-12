@@ -2,7 +2,7 @@
   "name": "Zana Community Registry",
   "plugins": {
     "jira": {
-      "version": "0.1.0",
+      "version": "0.3.0",
       "description": "Jira dashboard and read-only issue lookup via acli.",
       "category": "integrations",
       "tags": ["jira", "atlassian", "dashboards"],
@@ -12,7 +12,7 @@
       }
     },
     "github": {
-      "version": "0.2.0",
+      "version": "0.4.0",
       "description": "GitHub inside Zana: a sidebar dashboard plus commands that read repos, pull requests, issues, commits and review queues through your own gh CLI.",
       "category": "integrations",
       "tags": ["github", "pull-requests", "issues", "commits", "dashboards"],
